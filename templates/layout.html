@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>{% block title %}{% block head_title %}{% endblock %} mis delicias {% endblock %}</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/stiles.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      body {
+        font-family: 'Montserrat', sans-serif;
+      }
+      .navbar h2 {
+        font-family: 'Pacifico', cursive;
+        color: #e91e63; /* rosa fuerte */
+        font-weight: normal;
+      }
+      /* Links del navbar en rosa */
+      #links {
+        color: #d81b60; /* rosa oscuro */
+        transition: color 0.3s ease;
+      }
+      #links:hover {
+        color: #f48fb1; /* rosa claro al pasar mouse */
+        text-decoration: none;
+      }
+      /* Usuario en navbar */
+      #User {
+        color: #e91e63;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body
+    class="d-flex flex-column min-vh-100"
+    style="background-color: #f0c3f0; margin: 0; padding: 0;"
+  >
+    <nav class="navbar navbar-expand-sm navbar-light bg-dark text-white">
+      <div class="container">
+        <h2 class="text-center p-2">
+          <span class="text-primary">Mis Delicias</span>
+        </h2>
+        <button
+          class="navbar-toggler d-lg-none"
+          type="button"
+          data-toggle="collapse"
+          data-target="#collapsibleNavId"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="collapsibleNavId">
+          <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
+            <li class="nav-item">
+              <a id="links" class="nav-link" href="{{ url_for('index') }}"
+                >Inicio</a
+              >
+            </li>
+            <li class="nav-item">
+              <a id="links" class="nav-link" href="{{ url_for('crear_blog') }}"
+                >Crear Blog</a
+              >
+            </li>
+            <li class="nav-item">
+              <a id="links" class="nav-link" href="{{ url_for('categoria') }}"
+                >Categorias</a
+              >
+            </li>
+            <li class="nav-item">
+              <a id="links" class="nav-link" href="{{ url_for('about') }}"
+                >Acerca de</a
+              >
+            </li>
+          </ul>
+          <ul class="navbar-nav ml-auto">
+            {% if current_user.is_authenticated %}
+            <li class="nav-item">
+              <a id="User" class="nav-link" href="#"
+                >{{ current_user.username }} <i class="bi bi-check"></i
+              ></a>
+            </li>
+            <li class="nav-item">
+              <a id="links" class="nav-link" href="{{ url_for('logout') }}"
+                >Cerrar sesión</a
+              >
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a id="links" class="nav-link" href="{{ url_for('login') }}"
+                >Iniciar sesión</a
+              >
+            </li>
+            <li class="nav-item">
+              <a id="links" class="nav-link" href="{{ url_for('register') }}"
+                >Registrarse</a
+              >
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow-1">
+      <div class="container mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div
+          class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show"
+          role="alert"
+        >
+          {{ message }}
+          <button
+            type="button"
+            class="close"
+            data-dismiss="alert"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <footer class="bg-dark text-white mt-5 w-100">
+      <div class="container py-5">
+        <div class="row g-4">
+          <!-- Logo y descripción -->
+          <div class="col-md-4 mb-4 mb-md-0">
+            <h4 class="d-flex align-items-center mb-3">
+              <span class="text-primary fw-bold">MIS DELICIAS</span>
+            </h4>
+            <div class="social-links mt-3">
+              <a href="#" class="text-white me-3" title="Facebook"
+                ><i class="bi bi-facebook fs-5"></i
+              ></a>
+              <a href="#" class="text-white me-3" title="Twitter"
+                ><i class="bi bi-twitter fs-5"></i
+              ></a>
+              <a href="#" class="text-white me-3" title="Instagram"
+                ><i class="bi bi-instagram fs-5"></i
+              ></a>
+              <a href="#" class="text-white" title="LinkedIn"
+                ><i class="bi bi-linkedin fs-5"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Enlaces rápidos -->
+          <div class="col-md-2 col-6 mb-4 mb-md-0">
+            <h5 class="text-uppercase mb-4">Enlaces</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="{{ url_for('index') }}" class="text-muted text-decoration-none"
+                  >Inicio</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="{{ url_for('categoria') }}" class="text-muted text-decoration-none"
+                  >Categorías</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="{{ url_for('about') }}" class="text-muted text-decoration-none"
+                  >Acerca de</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#" class="text-muted text-decoration-none">Términos de uso</a>
+              </li>
+              <li>
+                <a href="#" class="text-muted text-decoration-none"
+                  >Política de privacidad</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Categorías -->
+          <div class="col-md-3 col-6 mb-4 mb-md-0">
+            <h5 class="text-uppercase mb-4">Algunas Categorías</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="#" class="text-muted text-decoration-none">tortas</a></li>
+              <li class="mb-2"><a href="#" class="text-muted text-decoration-none">cafe</a></li>
+              <li class="mb-2"><a href="#" class="text-muted text-decoration-none">cupcakes</a></li>
+              <li class="mb-2"><a href="#" class="text-muted text-decoration-none">eventos</a></li>
+              <li><a href="#" class="text-muted text-decoration-none">Más categorías</a></li>
+            </ul>
+          </div>
+
+          <!-- Contacto -->
+          <div class="col-md-3">
+            <h5 class="text-uppercase mb-4">Contacto</h5>
+            <ul class="list-unstyled text-muted">
+              <li class="mb-2">
+                <i class="bi bi-envelope me-2"></i> contacto@misdelicias.com
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-telephone me-2"></i> +54 9 3584196481
+              </li>
+              <li>
+                <i class="bi bi-geo-alt me-2"></i> Rio Cuarto, Córdoba, Argentina
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="mt-4 mb-4" style="border-color: rgba(255,255,255,0.1);" />
+
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+            <p class="mb-0">
+              &copy; 2025 <span class="text-primary">MIS</span>DELICIAS. Todos los derechos reservados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script
+      src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+    ></script>
+  </body>
+</html>

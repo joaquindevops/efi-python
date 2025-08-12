@@ -1,0 +1,118 @@
+/* Importar fuentes de Google */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans:wght@400;600&display=swap');
+
+/* Reset básico para margen y altura */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+/* Body con flex para sticky footer y fondo de repostería */
+body {
+    background-color: #eee5cc;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Open Sans', sans-serif;
+    background-image: url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* efecto parallax */
+}
+
+/* Contenedor principal que empuja el footer */
+.container {
+    flex: 1;
+}
+
+/* Estilos para los links */
+#links {
+    color: #fff;
+}
+
+/* Estilos para usuario */
+#User {
+    color: #71aa42;
+    font-weight: bold;
+    font-family: 'Pacifico', cursive;
+}
+
+/* Footer sticky con fondo semi-transparente */
+footer {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(51, 51, 51, 0.9); /* semi-transparente para ver fondo */
+    color: white;
+    padding: 1rem;
+    margin-top: auto;
+    font-family: 'Pacifico', cursive;
+}
+
+/* Descripción con altura fija */
+#descripcion {
+    height: 50vh;
+}
+
+/* Párrafos dentro del container con scroll si hace falta */
+.container p {
+    overflow: auto;
+}
+
+/* Tarjetas con efecto hover y fondo semi-transparente */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Títulos de las tarjetas */
+.card-title {
+    color: #333;
+    font-weight: 600;
+    font-family: 'Pacifico', cursive;
+}
+
+/* Texto de las tarjetas */
+.card-texts {
+    font-size: 0.8rem;
+}
+
+/* Botones outlined redondeados */
+.btn-outline-primary {
+    border-radius: 20px;
+    padding: 5px 20px;
+}
+
+/* Estilo para tarjeta de creación */
+.card-crear {
+    border: none;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+/* Inputs y selects con bordes redondeados y padding */
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 10px 15px;
+}
+
+/* Focus para inputs y selects */
+.form-control:focus, .form-select:focus {
+    border-color: #e548fa;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Botones con padding, bordes redondeados y fuente Pacifico */
+.btn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-family: 'Pacifico', cursive;
+}
